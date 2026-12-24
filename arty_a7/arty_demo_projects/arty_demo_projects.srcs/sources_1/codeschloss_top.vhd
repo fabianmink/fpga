@@ -26,20 +26,6 @@ end codeschloss_top;
 
 architecture Structural of codeschloss_top is
 
---component mmcm_clk
---port
--- (-- Clock in ports
---  -- Clock out ports
---  clk_out1          : out    std_logic;
---  clk_out2          : out    std_logic;
---  -- Status and control signals
---  reset             : in     std_logic;
---  locked            : out    std_logic;
---  clk_in1           : in     std_logic
--- );
---end component;
-
---signal myclk_10Mhz : std_logic;
 signal myclk_100kHz : std_logic;
 signal input0_debounced : std_logic;
 signal input1_debounced : std_logic;
@@ -48,19 +34,6 @@ signal state : std_logic_vector(2 downto 0);
 signal unlock : std_logic;
 
 begin
-
-
---inst_mmcm_clk : mmcm_clk
---   port map ( 
---  -- Clock out ports  
---   clk_out1 => open,
---   clk_out2 => myclk_10Mhz,
---  -- Status and control signals                
---   reset => '0',
---   locked => open,
---   -- Clock in ports
---   clk_in1 => CLK100MHZ
--- );
 
 inst_100kHz_generator : entity work.clk_100m_to_100k
 port map (
@@ -90,7 +63,7 @@ inst_csl : entity work.codeschloss_adv
 
 inst_debounce0 : entity work.debounce
 generic map (
-        DEBOUNCE_TIME => 1000 -- Beispiel: für 10 ms bei 100 kHz Takt (10us)
+        DEBOUNCE_TIME => 1000 -- 10 ms bei 100 kHz Takt (10us)
 )
 port map (
         clk => myclk_100kHz,
@@ -100,7 +73,7 @@ port map (
 
 inst_debounce1 : entity work.debounce
 generic map (
-        DEBOUNCE_TIME => 1000 -- Beispiel: für 10 ms bei 100 kHz Takt (10us)
+        DEBOUNCE_TIME => 1000 -- 10 ms bei 100 kHz Takt (10us)
 )
 port map (
         clk => myclk_100kHz,
