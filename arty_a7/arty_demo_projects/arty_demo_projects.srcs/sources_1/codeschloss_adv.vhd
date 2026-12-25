@@ -4,7 +4,7 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity codeschloss_adv is
     port (
-        clk       : in  std_logic; -- Takteingang (z.B. 10MHz)
+        clk       : in  std_logic; -- Takteingang
         button0   : in  std_logic; -- Taster für '0'
         button1   : in  std_logic; -- Taster für '1'
         y         : out std_logic; -- Ausgang
