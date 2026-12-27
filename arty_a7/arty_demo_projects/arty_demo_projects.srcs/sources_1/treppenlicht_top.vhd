@@ -28,6 +28,7 @@ architecture Structural of treppenlicht_top is
 
 signal myclk_100kHz : std_logic;
 signal sig_licht : std_logic;
+signal sig_taste_sync : std_logic;
 signal sig_taste : std_logic;
 
 
@@ -44,7 +45,8 @@ port map (
 input_in_process : process (myclk_100kHz)
 begin
   if (rising_edge(myclk_100kHz)) then
-    sig_taste <= btn(0);
+    sig_taste_sync <= btn(0);
+    sig_taste <= sig_taste_sync;
   end if;
 end process;
 
