@@ -7,7 +7,7 @@ end tb_treppenlicht;
 
 architecture Behavioral of tb_treppenlicht is
 
-signal      sig_clk100kHz  :  std_logic := '0';
+signal      sig_clk100kHz  :  std_logic := '1';
 signal      sig_taste      :  std_logic := '0';
 signal      sig_licht      :  std_logic;
 
@@ -22,13 +22,17 @@ end process clk100mhz;
 -- Stimuli-Generierung
 stim_proc: process
 begin
-    wait for 62 us;
+    wait for 51 us;
     sig_taste <= '1';
-    wait for 41 us;
+    wait for 40 us;
     sig_taste <= '0';
-    wait for 75 us;
+    wait for 150 us;
     sig_taste <= '1';
-    wait for 22 us;
+    wait for 20 us;
+    sig_taste <= '0';
+    wait for 70 us;
+    sig_taste <= '1';
+    wait for 20 us;
     sig_taste <= '0';
     wait;
 end process;

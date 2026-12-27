@@ -31,6 +31,9 @@ signal sig_licht : std_logic;
 signal sig_taste_sync : std_logic;
 signal sig_taste : std_logic;
 
+signal sig_aus_sync : std_logic;
+signal sig_aus : std_logic;
+
 
 begin
 
@@ -46,16 +49,26 @@ begin
   if (rising_edge(myclk_100kHz)) then
     sig_taste_sync <= btn(0);
     sig_taste <= sig_taste_sync;
+    
+    sig_aus_sync <= btn(1);
+    sig_aus <= sig_aus_sync;
   end if;
 end process;
 
-my_treppenlicht : entity work.treppenlicht
+--my_treppenlicht : entity work.treppenlicht
+--port map (
+--   clk => myclk_100kHz,
+--   taste => sig_taste,
+--   licht => sig_licht
+--);
+
+my_treppenlicht : entity work.treppenlicht_adv
 port map (
    clk => myclk_100kHz,
    taste => sig_taste,
+   aus => sig_aus,
    licht => sig_licht
 );
-
 
 led    <= sig_licht & sig_licht & sig_licht & sig_licht;
 led3_r <= '0';
