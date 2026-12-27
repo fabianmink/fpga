@@ -26,20 +26,6 @@ end ampel_top;
 
 architecture Structural of ampel_top is
 
---component mmcm_clk
---port
--- (-- Clock in ports
---  -- Clock out ports
---  clk_out1          : out    std_logic;
---  clk_out2          : out    std_logic;
---  -- Status and control signals
---  reset             : in     std_logic;
---  locked            : out    std_logic;
---  clk_in1           : in     std_logic
--- );
---end component;
-
-
 signal myclk_100kHz : std_logic;
 
 
@@ -55,7 +41,6 @@ begin
 inst_100kHz_generator : entity work.clk_100m_to_100k
 port map (
   clk_in_100m  => CLK100MHZ,
-  rst          => '0',
   clk_out_100k => myclk_100kHz,
   locked       => open 
 );
@@ -67,20 +52,6 @@ begin
     fg_anfordern <= btn(0);
   end if;
 end process;
-
-
---inst_mmcm_clk : mmcm_clk
---   port map ( 
---  -- Clock out ports  
---   clk_out1 => myclk100,
---   clk_out2 => myclk10,
---  -- Status and control signals                
---   reset => '0',
---   locked => open,
---   -- Clock in ports
---   clk_in1 => CLK100MHZ
--- );
-
 
 inst_ampel : entity work.ampelsteuerung
     port map (

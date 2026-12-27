@@ -7,7 +7,6 @@ use UNISIM.VComponents.all;
 entity clk_100m_to_100k is
     Port (
         clk_in_100m  : in  STD_LOGIC;
-        rst          : in  STD_LOGIC;
         clk_out_100k : out STD_LOGIC;
         locked       : out STD_LOGIC
     );
@@ -70,7 +69,7 @@ begin
         LOCKED    => locked,
         CLKIN1    => clk_in_100m,
         PWRDWN    => '0',
-        RST       => rst,
+        RST       => '0',
         CLKFBIN   => clkfb_bufg
     );
 

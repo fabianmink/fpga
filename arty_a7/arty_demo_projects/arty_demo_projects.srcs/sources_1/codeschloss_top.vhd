@@ -38,7 +38,6 @@ begin
 inst_100kHz_generator : entity work.clk_100m_to_100k
 port map (
   clk_in_100m  => CLK100MHZ,
-  rst          => '0',
   clk_out_100k => myclk_100kHz,
   locked       => open 
 );
